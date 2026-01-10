@@ -13,7 +13,7 @@ interface StudentHomeworkProps {
 
 const StudentHomework: React.FC<StudentHomeworkProps> = ({ student }) => {
   const [currentStudent, setCurrentStudent] = useState(student)
-  const [point, setPoint] = useState(currentStudent.homework_point)
+  const [point, setPoint] = useState(currentStudent.homework_points)
   const increase_hw_url =
     students_base_url + currentStudent.id + '/homework/plus'
   const decrease_hw_url =

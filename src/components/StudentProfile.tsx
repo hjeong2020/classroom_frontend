@@ -3,10 +3,9 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
 import CardActionArea from '@mui/material/CardActionArea'
-import { findObjectById, images } from '@/types/Model'
+
 
 const StudentProfile = ({ student, studentId }) => {
-  const found_student_img = findObjectById(images, studentId)
   //   const selectedStudent = data.find((student) => student.id === studentId);
   const selectedStudent = student
   return (
@@ -16,7 +15,7 @@ const StudentProfile = ({ student, studentId }) => {
           <CardMedia
             component="img"
             sx={{ height: 300 }}
-            image={found_student_img.profile_img}
+            image={student.icon}
             alt="green iguana"
           />
           <CardContent>
@@ -30,7 +29,7 @@ const StudentProfile = ({ student, studentId }) => {
               {selectedStudent.name}
             </Typography>
             <Typography color="success" variant="h6" gutterBottom>
-              숙제 점수 : {selectedStudent.homework_point}
+              숙제 점수 : {selectedStudent.homework_points}
             </Typography>
             <Typography color="success" variant="h6" gutterBottom>
               수업 활동 점수 : {selectedStudent.total_points}
@@ -53,7 +52,7 @@ const StudentProfile = ({ student, studentId }) => {
         이름 : {selectedStudent.name}
       </Typography>
       <Typography color="success" variant="h6" gutterBottom>
-        숙제 점수 : {selectedStudent.homework_point}
+        숙제 점수 : {selectedStudent.homework_points}
       </Typography>
       <Typography color="success" variant="h6" gutterBottom>
         수업 활동 점수 : {selectedStudent.total_points}

@@ -1,6 +1,6 @@
 import { RadarChart } from '@mui/x-charts/RadarChart';
 
-export default function ScoreChart({data}) {
+export default function ScoreChartTotalPoints({data}) {
   const names =  data.map(student => student.name);
   const points = data.map(student => {
     // Ensure total_points is a number, otherwise convert it to 0 or filter it out
@@ -10,9 +10,9 @@ export default function ScoreChart({data}) {
   // Find the maximum value in the array
 const max = Math.max(...points); 
 
-  console.log(typeof names)
-  console.log(names)
-  console.log(points)
+  // console.log(typeof names)
+  // console.log(names)
+  // console.log(points)
 
 
   return (
@@ -21,7 +21,7 @@ const max = Math.max(...points);
       width={400}
       series={[{ data: points }]}
       radar={{
-        max: max+10,
+        max: max,
         metrics: names,
       }}
     />

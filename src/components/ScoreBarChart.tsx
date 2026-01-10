@@ -25,7 +25,7 @@ export default function ScoreBarChart({ data }) {
       typeof student.total_points === 'number' ? student.total_points : 0 // Or return null/undefined if you want to filter
     return pointValue
   })
-  console.log(data)
+  // console.log(data)
   return (
     <Box width="90%">
       <BarChart
@@ -35,8 +35,8 @@ export default function ScoreBarChart({ data }) {
         //   { dataKey: 'total_points', label: 'Total Points', valueFormatter }
         // ]}
         series={[
+          { dataKey: 'homework_points', label: 'Homework Points', stack: "points"},
           { dataKey: 'total_points', label: 'Total Participation Points' , stack: "points"},
-          { dataKey: 'homework_point', label: 'Homework Points', stack: "points"},
         ]}
         //   layout="horizontal"
         {...chartSetting}

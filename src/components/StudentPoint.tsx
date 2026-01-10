@@ -4,10 +4,9 @@ import Typography from '@mui/material/Typography'
 import AddCircleIcon from '@mui/icons-material/AddCircle'
 import RemoveCircleIcon from '@mui/icons-material/RemoveCircle'
 import axios from 'axios'
-import { students_base_url } from '@/routes/Dashboard'
-import { findObjectById, images } from '@/types/Model'
-import StudentProfile from './StudentProfile'
 import type { Student } from '@/types/Student'
+import { students_base_url } from '@/routes/Dashboard'
+
 
 interface StudentPointProps {
   student: Student;
@@ -21,7 +20,6 @@ const StudentPoint: React.FC<StudentPointProps> = ({ student, selectStudent }) =
   const [point, setPoint] = useState(student.class_point)
   const increase_url = students_base_url + currentStudent.id + '/class/plus'
   const decrease_url = students_base_url + currentStudent.id + '/class/minus'
-  const found_student = findObjectById(images, currentStudent.id)
 
   const increasePoint = async () => {
     setPoint(point + 1)
@@ -44,7 +42,7 @@ const StudentPoint: React.FC<StudentPointProps> = ({ student, selectStudent }) =
         <img
           className="h-13 w-13 rounded-full align-middle"
           style={{ backgroundColor: 'lightblue' }}
-          src={found_student.img_src}
+          src={student.icon}
           alt=""
         />
       </IconButton>

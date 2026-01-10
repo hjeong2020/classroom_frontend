@@ -3,7 +3,8 @@ export type Student = {
   id: number
   name: string
   english_name: string
-  homework_point: number
+  icon: string
+  homework_points: number
   class_point: number
   total_points: number
 }

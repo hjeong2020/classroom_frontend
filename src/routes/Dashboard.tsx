@@ -8,9 +8,12 @@ import { useState } from 'react'
 import NoAccountsIcon from '@mui/icons-material/NoAccounts'
 import type { Student } from '../types/Student'
 import StudentPoint from '@/components/StudentPoint'
+import ScoreChartTotalPoints from '@/components/ScoreChartTotalPoints'
+import ScoreChartHomeworkPoints from '@/components/ScoreChartHomeworkPoints'
+import ChartHomeworkPoint from '@/components/ChartHomeworkPoint'
+import ChartBoth from '@/components/ChartBoth'
+import { findObjectById } from '@/types/Model'
 import StudentProfile from '@/components/StudentProfile'
-import ScoreChart from '@/components/ScoreChart'
-import ScoreBarChart from '@/components/ScoreBarChart'
 
 export const Route = createFileRoute('/Dashboard')({
   component: RouteComponent,
@@ -83,11 +86,16 @@ function RouteComponent() {
                 />
               ))}
             </div>
-            <Typography variant="h6">
-                Class Participation Points
-              </Typography>
-              <ScoreChart data={data} />
-              <ScoreBarChart data={data} /> 
+            <Typography variant="h6" className="text-center" color="success">
+              Class Participation Points
+            </Typography>
+            <ScoreChartTotalPoints data={data} />
+            <Typography variant="h6" className="text-center" color="primary">
+              Homework Points
+            </Typography>
+            <ChartHomeworkPoint data={data} />
+            <ScoreChartHomeworkPoints data={data} />
+            <ChartBoth data={data} />
           </>
         ) : (
           <p>Loading data...</p>
